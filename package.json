@@ -5,7 +5,8 @@
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "voice-connector": "dist/mcp-main.js"
+    "voice-connector": "dist/mcp-main.js",
+    "voice-connector-ui": "dist/demo-main.js"
   },
   "files": [
     "dist"
@@ -15,12 +16,14 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts",
     "mcp": "node dist/mcp-main.js",
     "worker": "node dist/worker-main.js",
     "voice": "node dist/voice-main.js",
     "demo": "node dist/demo-main.js",
+    "test": "tsx --test test/*.test.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

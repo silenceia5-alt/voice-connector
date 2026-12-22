@@ -15,6 +15,7 @@ Compila y prueba:
 ```bash
 npm ci
 npm run build
+npm test
 npm run mcp
 ```
 
@@ -43,7 +44,46 @@ Empaquetar:
 npm pack
 ```
 
-El paquete incluye solo `dist/`, `package.json` y este README. El ejecutable es `voice-connector`.
+El paquete incluye solo `dist/`, `package.json` y este README. Los ejecutables son:
+
+- `voice-connector`: servidor MCP por stdio (herramienta `voice_ask`).
+- `voice-connector-ui`: abre la interfaz web con los dos endpoints en un solo proceso
+  (endpoint 1 voice en `:3002`, endpoint 2 agente en `:3001`) y muestra la URL en la consola.
+
+Uso desde un proyecto consumidor con el tarball (el paquete no está publicado en npm, así que `npx voice-connector` por nombre dará 404):
+
+```bash
+# 1) Transfere voice-connector-0.1.0.tgz a este equipo (scp, adjunto, montaje...).
+# 2) Desde un proyecto:
+npm install /ruta/real/voice-connector-0.1.0.tgz
+npx voice-connector-ui      # abre http://127.0.0.1:3002/
+npx voice-connector         # servidor MCP stdio
+```
+
+Los bins quedan en `node_modules/.bin/`; también puedes ejecutarlos como
+`./node_modules/.bin/voice-connector-ui` y `./node_modules/.bin/voice-connector`.
+
+La UI no recibe la URL como argumento: `voice-connector-ui` la imprime en la
+consola y abre el servidor en `:3002` (o los puertos que pongas con `VOICE_PORT`/`WORKER_PORT`).
+
+Para que `npx voice-connector` funcione por nombre desde el registro, el paquete
+debe publicarse:
+
+```bash
+npm login
+npm publish
+```
+
+O desde este proyecto:
+
+```bash
+npm run demo
+```
+
+La interfaz detecta la habla del usuario, corta la respuesta en curso con barge-in
+(al hablar de nuevo o al pulsar «Cortar») y hace que una nueva instrucción abandone
+el trabajo en curso del endpoint 2. El endpoint 2 mantiene la misma sesión/conversation
+entre turnos para que el agente de código conserve el contexto.
 
 ## Endpoints HTTP y modo de voz
 

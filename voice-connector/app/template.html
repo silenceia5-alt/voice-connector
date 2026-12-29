@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f4f2ed">
+<meta name="color-scheme" content="light">
+<title>Voz</title>
+<link rel="icon" href="data:,">
+<style>
+/*__VC_CSS__*/
+</style>
+</head>
+<body>
+<main>
+  <div class="orb-wrap">
+    <button id="orb" class="orb" type="button" aria-label="Hablar" title="Hablar"></button>
+  </div>
+
+  <section id="composer" class="composer" aria-label="Mensaje escrito">
+    <div id="files" class="files" hidden></div>
+    <form id="form" class="row">
+      <button id="attach" class="icon" type="button" aria-label="Adjuntar texto o imagen" title="Adjuntar texto o imagen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.4 11.05 12.25 20.2a6 6 0 0 1-8.49-8.49l9.2-9.2a4 4 0 0 1 5.66 5.66l-9.2 9.2a2 2 0 0 1-2.83-2.83l8.49-8.49"/></svg>
+      </button>
+      <input id="file" type="file" hidden multiple accept="text/*,.txt,.md,.json,.csv,.log,.yaml,.yml,.ts,.tsx,.js,.jsx,.py,.html,.css,.xml,.sh,.png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp">
+      <input id="text" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="Escribe..." aria-label="Texto">
+      <button id="send" class="icon send" type="submit" aria-label="Enviar" title="Enviar">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <button id="toggle" class="composer-toggle" type="button" aria-label="Escribir o adjuntar" aria-expanded="false" title="Escribir o adjuntar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 11h.01M11 11h.01M15 11h.01M8 15h8"/></svg>
+  </button>
+
+  <section id="setup" class="setup" hidden>
+    <form id="setup-form" class="setup-card" novalidate>
+      <h1>Conectar con Freebuff</h1>
+      <p class="setup-help">Escribe la dirección del puente de voz que usa Freebuff y su código de acceso. El puente es el MCP voice-connector que corre junto a Freebuff.</p>
+      <label>Dirección del puente
+        <input id="server" type="text" inputmode="url" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="http://192.168.1.50:3012">
+      </label>
+      <label>Código de acceso
+        <input id="password" type="password" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="VOICE_BRIDGE_TOKEN (opcional en este equipo)">
+      </label>
+      <p id="setup-error" class="setup-error" role="alert"></p>
+      <div class="setup-actions">
+        <button id="setup-cancel" type="button" class="ghost" hidden>Cancelar</button>
+        <button id="setup-submit" type="submit" class="primary">Conectar</button>
+      </div>
+    </form>
+  </section>
+</main>
+<script>
+/*__VC_JS__*/
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "name": "voice-connector",
+  "version": "0.1.0",
+  "description": "Voice bot conectado a un agente de código (Kilo, OpenCode, Freebuff o demo), también como servidor MCP.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "voice-connector": "dist/mcp-main.js",
+    "voice-connector-ui": "dist/demo-main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "app:build": "node app/build.mjs",
+    "prepack": "npm run build",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "mcp": "node dist/mcp-main.js",
+    "worker": "node dist/worker-main.js",
+    "voice": "node dist/voice-main.js",
+    "demo": "node dist/demo-main.js",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@node-webrtc-rust/bindings": "^0.31.0",
+    "@node-webrtc-rust/sdk": "^0.31.0",
+    "@opencode-ai/sdk": "^1.19.6",
+    "dotenv": "^18.0.10",
+    "freebuff-mcp": "^0.2.8",
+    "vocal-stack": "^2.2.0",
+    "whisper-cpp-node": "^0.2.12",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.25.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
